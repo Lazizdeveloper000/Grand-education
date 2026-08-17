@@ -1,0 +1,546 @@
+    <!DOCTYPE html>
+    <html lang="uz" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Grand Education - Kelajak shu yerdan boshlanadi</title>
+        <!-- Tailwind CSS CDN -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+        <style>
+            body { font-family: 'Poppins', sans-serif; }
+            @keyframes float-slow {
+                0%, 100% { transform: translateY(0) rotate(0deg); }
+                50% { transform: translateY(-18px) rotate(2deg); }
+            }
+            .float {
+                animation: float-slow 6s ease-in-out infinite;
+            }
+            .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out; }
+        </style>
+    </head>
+    <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col justify-between selection:bg-indigo-500 selection:text-white relative overflow-x-hidden">
+
+        <!-- UCHIB TURUVCHI KITOBCHA (DEKORATSIYA) -->
+        <div class="absolute top-36 left-10 z-20 pointer-events-none float hidden md:block opacity-60">
+            <svg class="w-14 h-14 text-indigo-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+            </svg>
+        </div>
+
+        <!-- HEADER / NAVIGATION -->
+        <header class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-800">
+            <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-500 to-purple-500 flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-500/30">GE</div>
+                    <span class="text-2xl font-extrabold tracking-wider bg-gradient-to-r from-indigo-400 via-purple-300 to-pink-400 bg-clip-text text-transparent">Grand Education</span>
+                </div>
+                
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                    <a href="#hero" class="hover:text-indigo-400 transition">Bosh sahifa</a>
+                    <a href="#courses" class="hover:text-indigo-400 transition">Kurslar</a>
+                    <a href="#teachers-section" class="hover:text-indigo-400 transition">Ustozlar</a>
+                    <a href="#admin" class="hover:text-indigo-400 transition">Boshqaruv</a>
+                </nav>
+
+                <!-- O'QUVCHILAR STATISTIKASI VA TUGMA -->
+                <div class="flex items-center space-x-4">
+                    <div class="hidden sm:flex items-center space-x-3 bg-slate-900/80 border border-slate-800 px-4 py-2 rounded-2xl shadow-inner">
+                        <div class="flex -space-x-2">
+                            <img class="w-7 h-7 rounded-full border-2 border-slate-900 object-cover" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?q=80&w=100&auto=format&fit=crop" alt="O'quvchi">
+                            <img class="w-7 h-7 rounded-full border-2 border-slate-900 object-cover" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?q=80&w=100&auto=format&fit=crop" alt="O'quvchi">
+                            <img class="w-7 h-7 rounded-full border-2 border-slate-900 object-cover" src="https://images.unsplash.com/photo-1517841905240-472988babdf9?q=80&w=100&auto=format&fit=crop" alt="O'quvchi">
+                        </div>
+                        <div class="text-xs">
+                            <span class="font-bold text-indigo-400 counter" data-count="200">0</span><span class="font-bold text-indigo-400">+</span> 
+                            <span class="text-slate-300 block">faol o'quvchilar</span>
+                        </div>
+                    </div>
+
+                    <a href="#courses" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-medium shadow-lg shadow-indigo-600/20 hover:opacity-90 transition">Kurslarni ko'rish</a>
+                </div>
+            </div>
+        </header>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative overflow-hidden py-24 md:py-32 flex items-center justify-center text-center px-6 bg-slate-900">
+            <div class="absolute -top-40 -left-40 w-96 h-96 bg-indigo-600/20 rounded-full blur-3xl pointer-events-none"></div>
+            <div class="absolute -bottom-40 -right-40 w-96 h-96 bg-purple-600/20 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto relative z-10">
+                <span class="inline-block px-4 py-1.5 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-6">Maxsus chegirmalar mavsumi! 🔥</span>
+                <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight mb-6 leading-tight">
+                    Kelajagingizni <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">Grand Education</span> bilan yarating
+                </h1>
+                <p class="text-lg md:text-xl text-slate-400 mb-10 max-w-2xl mx-auto">
+                    Zamonaviy kasblar, aniq fanlar va chet tillarini eng kuchli ustozlardan o'rganing. Hozir ro'yxatdan o'ting va chegirmalarga ega bo'ling!
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#courses" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 font-bold text-white shadow-xl shadow-indigo-600/30 hover:scale-105 transition transform">Kurslarni ko'rish</a>
+                    <a href="#admin" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-800 border border-slate-700 font-semibold text-slate-200 hover:bg-slate-700 transition">Boshqaruv paneli</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- COURSES SECTION -->
+        <section id="courses" class="py-20 px-6 max-w-7xl mx-auto w-full relative">
+            <div class="absolute right-10 top-10 pointer-events-none float hidden md:block opacity-60">
+                <svg class="w-12 h-12 text-purple-500" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25"></path>
+                </svg>
+            </div>
+
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Bizning mashhur <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Kurslarimiz</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto">Siz uchun eng kerakli yo'nalishlar. Kursni tanlang va xarid qilib chegirmaga ega bo'ling.</p>
+            </div>
+
+            <!-- Kurslar Gridi -->
+            <div id="courses-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+                
+                <!-- Matematika -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-indigo-500/50 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?q=80&w=600&auto=format&fit=crop" alt="Matematika" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">-10% Chegirma</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Matematika</h3>
+                            <p class="text-slate-400 text-sm mb-4">Mantiqiy fikrlash va imtihonlarga mukammal tayyorgarlik.</p>
+                            <div class="text-2xl font-extrabold text-indigo-400 mb-1">250,000 so'm <span class="text-xs text-slate-500 font-normal">/ oy</span></div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyCourse('Matematika kursi', 250000)" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-semibold text-white shadow-lg shadow-indigo-600/20 hover:opacity-90 transition">Sotib olish</button>
+                    </div>
+                </div>
+
+                <!-- IT / Dasturlash -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-indigo-500/50 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=600&auto=format&fit=crop" alt="IT Dasturlash" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-purple-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Trend</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">IT (Dasturlash)</h3>
+                            <p class="text-slate-400 text-sm mb-4">Frontend, Backend va zamonaviy veb-dasturlash asoslari.</p>
+                            <div class="text-2xl font-extrabold text-indigo-400 mb-1">350,000 so'm <span class="text-xs text-slate-500 font-normal">/ oy</span></div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyCourse('IT (Dasturlash)', 350000)" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-semibold text-white shadow-lg shadow-indigo-600/20 hover:opacity-90 transition">Sotib olish</button>
+                    </div>
+                </div>
+
+                <!-- Tarix -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-indigo-500/50 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1461360370896-922624d12aa1?q=80&w=600&auto=format&fit=crop" alt="Tarix" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">-10% Chegirma</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Tarix fani</h3>
+                            <p class="text-slate-400 text-sm mb-4">O'zbekiston va jahon tarixi chuqurlashtirilgan kursi.</p>
+                            <div class="text-2xl font-extrabold text-indigo-400 mb-1">250,000 so'm <span class="text-xs text-slate-500 font-normal">/ oy</span></div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyCourse('Tarix fani', 250000)" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-semibold text-white shadow-lg shadow-indigo-600/20 hover:opacity-90 transition">Sotib olish</button>
+                    </div>
+                </div>
+
+                <!-- Ingliz tili -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-indigo-500/50 transition group flex flex-col justify-between">
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="https://images.unsplash.com/photo-1543269865-cbf427effbad?q=80&w=600&auto=format&fit=crop" alt="Ingliz tili" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-emerald-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Top Kurs</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">Ingliz tili</h3>
+                            <p class="text-slate-400 text-sm mb-4">General English va IELTS imtihonlariga tayyorgarlik.</p>
+                            <div class="text-2xl font-extrabold text-indigo-400 mb-1">300,000 so'm <span class="text-xs text-slate-500 font-normal">/ oy</span></div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyCourse('Ingliz tili', 300000)" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-semibold text-white shadow-lg shadow-indigo-600/20 hover:opacity-90 transition">Sotib olish</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- USTOZLAR BILAN TANISHING SECTION -->
+        <section id="teachers-section" class="py-20 px-6 max-w-7xl mx-auto w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Bizning tajribali <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Ustozlarimiz</span></h2>
+                <p class="text-slate-400 max-w-xl mx-auto">O'z ishining professionallari bo'lgan ustozlarimizdan ilm oling.</p>
+            </div>
+
+            <!-- Ustozlar kartochkalari chiqadigan joy -->
+            <div id="teachers-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Standart bitta namuna ustoz -->
+                <div class="bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex items-center space-x-4">
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-2xl font-bold text-indigo-400">OT</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-100">Ona tili ustozi</h3>
+                        <p class="text-indigo-400 text-sm font-medium">Ona tili va Adabiyot</p>
+                        <p class="text-xs text-slate-400 mt-1">Tel: +998 90 123-45-67</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ADMIN / KURS VA USTOZ QO'SHISH SECTION -->
+        <section id="admin" class="py-16 px-6 bg-slate-900/50 border-y border-slate-800/80 my-10">
+            <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <!-- Kurs qo'shish -->
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-2 text-center">Yangi Kurs Qo'shish</h3>
+                    <p class="text-slate-400 text-sm text-center mb-6">Saytga yangi kurs qo'shing.</p>
+                    
+                    <form id="add-course-form" onsubmit="addNewCourse(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Kurs nomi</label>
+                            <input type="text" id="course-name" required placeholder="Masalan: Fizika" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Oylik narxi (so'mda)</label>
+                            <input type="number" id="course-price" required placeholder="Masalan: 280000" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Rasm havolasi (URL)</label>
+                            <input type="url" id="course-img" required placeholder="https://images.unsplash.com/..." class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-bold text-white shadow-lg shadow-indigo-600/20 hover:opacity-95 transition">Kursni qo'shish</button>
+                    </form>
+                </div>
+
+                <!-- Ustoz qo'shish -->
+                <div class="bg-slate-900 border border-slate-800 p-8 rounded-3xl shadow-2xl">
+                    <h3 class="text-2xl font-bold mb-2 text-center">Yangi Ustoz Qo'shish</h3>
+                    <p class="text-slate-400 text-sm text-center mb-6">Ustoz ma'lumotlarini kiriting.</p>
+                    
+                    <form id="add-teacher-form" onsubmit="addNewTeacher(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Ism va Familiya</label>
+                            <input type="text" id="teacher-name" required placeholder="Masalan: Alisher Navoiy" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Mutaxassisligi / Fani</label>
+                            <input type="text" id="teacher-subject" required placeholder="Masalan: Dasturlash ustozi" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-slate-300 mb-1">Telefon raqami</label>
+                            <input type="text" id="teacher-phone" required placeholder="Masalan: +998 90 000-00-00" class="w-full bg-slate-950 border border-slate-800 rounded-xl px-4 py-3 text-slate-100 focus:outline-none focus:border-indigo-500">
+                        </div>
+                        <button type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 font-bold text-white shadow-lg shadow-emerald-600/20 hover:opacity-95 transition">Ustozni qo'shish</button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- FAQ SECTION (KO'P BERILADIGAN SAVOLLAR) -->
+        <section class="py-20 px-6 max-w-4xl mx-auto w-full">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold tracking-tight mb-4">Ko'p beriladigan <span class="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Savollar</span></h2>
+                <p class="text-slate-400">Eng ko'p beriladigan savollarga javoblar bilan tanishing.</p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- Savol 1 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center hover:text-indigo-400 transition">
+                        <span>Qanday qilib chegirmaga ega bo'laman?</span>
+                        <span class="transform transition-transform duration-300 text-xl">+</span>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-400 text-sm">
+                        <p class="pb-6">Saytimiz orqali istalgan kursni tanlab "Sotib olish" tugmasini bossangiz, avtomatik ravishda -10% chegirma taqdim etiladi va kvitansiya hosil bo'ladi.</p>
+                    </div>
+                </div>
+
+                <!-- Savol 2 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center hover:text-indigo-400 transition">
+                        <span>Kursni tugatgandan so'ng sertifikat beriladimi?</span>
+                        <span class="transform transition-transform duration-300 text-xl">+</span>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-400 text-sm">
+                        <p class="pb-6">Ha, albatta! Kursni muvaffaqiyatli tamomlagan va imtihonlardan o'tgan barcha o'quvchilarga Grand Education nomidan maxsus sertifikat beriladi.</p>
+                    </div>
+                </div>
+
+                <!-- Savol 3 -->
+                <div class="bg-slate-900 border border-slate-800 rounded-2xl overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full p-6 text-left font-bold flex justify-between items-center hover:text-indigo-400 transition">
+                        <span>Darslar qaysi kunlari bo'lib o'tadi?</span>
+                        <span class="transform transition-transform duration-300 text-xl">+</span>
+                    </button>
+                    <div class="accordion-content px-6 text-slate-400 text-sm">
+                        <p class="pb-6">Darslar asosan haftada 3 kun (Toq yoki Juft kunlari) o'quvchilar va ustozlar uchun qulay bo'lgan vaqtlarda tashkil etiladi.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- RECEIPT MODAL (CHECK) -->
+        <div id="receipt-modal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden items-center justify-center p-4">
+            <div class="bg-white text-slate-900 rounded-3xl max-w-md w-full p-8 shadow-2xl relative" id="receipt-content">
+                <div class="text-center pb-6 border-b border-dashed border-slate-300">
+                    <div class="w-12 h-12 bg-indigo-600 text-white font-bold rounded-full flex items-center justify-center mx-auto mb-3 text-xl">✓</div>
+                    <h4 class="text-2xl font-extrabold tracking-tight text-slate-900">GRAND EDUCATION</h4>
+                    <p class="text-xs text-slate-500 mt-1">Rasmiy To'lov Cheki (Kvitansiya)</p>
+                </div>
+                
+                <div class="py-6 space-y-3 text-sm">
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Sana va Vaqt:</span>
+                        <span id="rec-date" class="font-semibold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Tanlangan kurs:</span>
+                        <span id="rec-course" class="font-semibold text-slate-800"></span>
+                    </div>
+                    <div class="flex justify-between">
+                        <span class="text-slate-500">Chegirma:</span>
+                        <span class="font-semibold text-emerald-600">-10% chegirma qo'llanildi</span>
+                    </div>
+                    <div class="flex justify-between border-t border-slate-200 pt-3 text-base">
+                        <span class="font-bold text-slate-900">Jami to'landi:</span>
+                        <span id="rec-price" class="font-extrabold text-indigo-600"></span>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-dashed border-slate-300 flex gap-3">
+                    <button onclick="window.print()" class="flex-1 py-3 bg-slate-900 text-white font-semibold rounded-xl hover:bg-slate-800 transition">Chekni chop etish</button>
+                    <button onclick="closeReceipt()" class="px-5 py-3 bg-slate-200 text-slate-700 font-semibold rounded-xl hover:bg-slate-300 transition">Yopish</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer id="footer" class="bg-slate-900 border-t border-slate-800 text-slate-400 py-12 px-6 mt-auto">
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div>
+                    <span class="text-xl font-extrabold bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">Grand Education</span>
+                    <p class="text-sm mt-2 text-slate-500">Sizning yorqin kelajagingiz va sifatli ta'lim maskani.</p>
+                </div>
+                <div class="text-lg font-bold text-indigo-400 bg-indigo-500/10 px-6 py-3 rounded-2xl border border-indigo-500/20">
+                    ✨ Biz bilan ta'lim oling!
+                </div>
+                <p class="text-xs text-slate-600">&copy; 2026 Grand Education. Barcha huquqlar himoyalangan.</p>
+            </div>
+        </footer>
+
+        <!-- GITHUB-STYLE FOLLOWING CHARACTER (KALLACHA) -->
+        <div id="follower-pet" class="fixed bottom-8 right-8 z-50 pointer-events-none drop-shadow-2xl transition-transform duration-75 ease-out">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-24 h-24">
+                <path d="M25 45 C20 20, 40 10, 50 15 C60 10, 80 20, 75 45 Z" fill="#334155"/>
+                <circle cx="50" cy="55" r="35" fill="#475569"/>
+                <path d="M30 55 C30 75, 70 75, 70 55 Z" fill="#f8fafc"/>
+                <g id="left-eye-group">
+                    <ellipse cx="40" cy="50" rx="7" ry="9" fill="#1e293b"/>
+                    <circle id="left-pupil" cx="40" cy="50" r="3" fill="#ffffff"/>
+                </g>
+                <g id="right-eye-group">
+                    <ellipse cx="60" cy="50" rx="7" ry="9" fill="#1e293b"/>
+                    <circle id="right-pupil" cx="60" cy="50" r="3" fill="#ffffff"/>
+                </g>
+                <ellipse cx="50" cy="58" rx="2" ry="1.5" fill="#1e293b"/>
+                <path d="M47 64 Q50 67 53 64" stroke="#1e293b" stroke-width="2" stroke-linecap="round" fill="none"/>
+            </svg>
+        </div>
+
+        <!-- JAVASCRIPT LOGIC -->
+        <script>
+            // Sahifa yuklanganda LocalStorage'dan ma'lumotlarni chiqarish
+            document.addEventListener('DOMContentLoaded', () => {
+                loadSavedCourses();
+                loadSavedTeachers();
+            });
+
+            // Interaktiv IntersectionObserver raqam sanagich
+            const counterIO = new IntersectionObserver((entries)=>{
+                entries.forEach(entry=>{
+                    if(!entry.isIntersecting) return;
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.count, 10);
+                    const duration = 1400;
+                    const start = performance.now();
+                    function tick(now){
+                        const p = Math.min((now-start)/duration, 1);
+                        const eased = 1 - Math.pow(1-p, 3);
+                        el.textContent = Math.round(eased*target).toLocaleString('en-US');
+                        if(p<1) requestAnimationFrame(tick);
+                    }
+                    requestAnimationFrame(tick);
+                    counterIO.unobserve(el);
+                });
+            }, { threshold: 0.5 });
+
+            document.querySelectorAll('.counter').forEach(el=>counterIO.observe(el));
+
+            // FAQ Akkordeon funksiyasi
+            function toggleFaq(button) {
+                const content = button.nextElementSibling;
+                const icon = button.querySelector('span:last-child');
+                
+                if (content.style.maxHeight) {
+                    content.style.maxHeight = null;
+                    icon.textContent = '+';
+                } else {
+                    content.style.maxHeight = content.scrollHeight + "px";
+                    icon.textContent = '-';
+                }
+            }
+
+            function buyCourse(courseName, originalPrice) {
+                const discountedPrice = originalPrice * 0.9;
+                const formattedPrice = discountedPrice.toLocaleString() + " so'm";
+                
+                const now = new Date();
+                const dateString = now.toLocaleDateString() + ' ' + now.toLocaleTimeString();
+
+                document.getElementById('rec-date').innerText = dateString;
+                document.getElementById('rec-course').innerText = courseName;
+                document.getElementById('rec-price').innerText = formattedPrice;
+
+                const modal = document.getElementById('receipt-modal');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            }
+
+            function closeReceipt() {
+                const modal = document.getElementById('receipt-modal');
+                modal.classList.remove('flex');
+                modal.classList.add('hidden');
+            }
+
+            // Kurs qo'shish va LocalStorage'ga saqlash
+            function addNewCourse(event) {
+                event.preventDefault();
+                
+                const name = document.getElementById('course-name').value;
+                const rawPrice = Number(document.getElementById('course-price').value);
+                const imgUrl = document.getElementById('course-img').value;
+
+                const courseObj = { name, rawPrice, imgUrl };
+
+                // LocalStorage'dan oldingi kurslarni olish
+                let savedCourses = JSON.parse(localStorage.getItem('grand_courses')) || [];
+                savedCourses.push(courseObj);
+                localStorage.setItem('grand_courses', JSON.stringify(savedCourses));
+
+                appendCourseToDOM(name, rawPrice, imgUrl);
+                document.getElementById('add-course-form').reset();
+                alert("Kurs muvaffaqiyatli qo'shildi!");
+            }
+
+            function appendCourseToDOM(name, rawPrice, imgUrl) {
+                const container = document.getElementById('courses-container');
+                const price = rawPrice.toLocaleString();
+
+                const newCard = document.createElement('div');
+                newCard.className = "bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden shadow-xl hover:border-indigo-500/50 transition group flex flex-col justify-between";
+                newCard.innerHTML = `
+                    <div>
+                        <div class="h-48 overflow-hidden relative">
+                            <img src="${imgUrl}" alt="${name}" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            <span class="absolute top-3 right-3 bg-indigo-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow">Yangi</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="text-xl font-bold mb-2">${name}</h3>
+                            <p class="text-slate-400 text-sm mb-4">Grand Education tomonidan maxsus yo'nalish.</p>
+                            <div class="text-2xl font-extrabold text-indigo-400 mb-1">${price} so'm <span class="text-xs text-slate-500 font-normal">/ oy</span></div>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="buyCourse('${name}', ${rawPrice})" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 font-semibold text-white shadow-lg shadow-indigo-600/20 hover:opacity-95 transition">Sotib olish</button>
+                    </div>
+                `;
+                container.appendChild(newCard);
+            }
+
+            function loadSavedCourses() {
+                let savedCourses = JSON.parse(localStorage.getItem('grand_courses')) || [];
+                savedCourses.forEach(c => {
+                    appendCourseToDOM(c.name, c.rawPrice, c.imgUrl);
+                });
+            }
+
+            // Yangi ustoz qo'shish va LocalStorage'ga saqlash
+            function addNewTeacher(event) {
+                event.preventDefault();
+
+                const fullName = document.getElementById('teacher-name').value;
+                const subject = document.getElementById('teacher-subject').value;
+                const phone = document.getElementById('teacher-phone').value;
+
+                const teacherObj = { fullName, subject, phone };
+
+                let savedTeachers = JSON.parse(localStorage.getItem('grand_teachers')) || [];
+                savedTeachers.push(teacherObj);
+                localStorage.setItem('grand_teachers', JSON.stringify(savedTeachers));
+
+                appendTeacherToDOM(fullName, subject, phone);
+                document.getElementById('add-teacher-form').reset();
+                alert("Ustoz muvaffaqiyatli qo'shildi!");
+            }
+
+            function appendTeacherToDOM(fullName, subject, phone) {
+                const initials = fullName.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+                const container = document.getElementById('teachers-container');
+
+                const teacherCard = document.createElement('div');
+                teacherCard.className = "bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-xl flex items-center space-x-4";
+                teacherCard.innerHTML = `
+                    <div class="w-16 h-16 rounded-2xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-2xl font-bold text-indigo-400">${initials}</div>
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-100">${fullName}</h3>
+                        <p class="text-indigo-400 text-sm font-medium">${subject}</p>
+                        <p class="text-xs text-slate-400 mt-1">Tel: ${phone}</p>
+                    </div>
+                `;
+                container.appendChild(teacherCard);
+            }
+
+            function loadSavedTeachers() {
+                let savedTeachers = JSON.parse(localStorage.getItem('grand_teachers')) || [];
+                savedTeachers.forEach(t => {
+                    appendTeacherToDOM(t.fullName, t.subject, t.phone);
+                });
+            }
+
+            // Sichqonchani kuzatuvchi kallacha funksiyasi
+            document.addEventListener('mousemove', (e) => {
+                const pet = document.getElementById('follower-pet');
+                if (!pet) return;
+
+                const rect = pet.getBoundingClientRect();
+                const petX = rect.left + rect.width / 2;
+                const petY = rect.top + rect.height / 2;
+
+                const angle = Math.atan2(e.clientY - petY, e.clientX - petX);
+                const maxPupilOffset = 3.5;
+                const pupilX = Math.cos(angle) * maxPupilOffset;
+                const pupilY = Math.sin(angle) * maxPupilOffset;
+
+                const leftPupil = document.getElementById('left-pupil');
+                const rightPupil = document.getElementById('right-pupil');
+
+                if (leftPupil && rightPupil) {
+                    leftPupil.setAttribute('cx', 40 + pupilX);
+                    leftPupil.setAttribute('cy', 50 + pupilY);
+                    rightPupil.setAttribute('cx', 60 + pupilX);
+                    rightPupil.setAttribute('cy', 50 + pupilY);
+                }
+            });
+        </script>
+    </body>
+    </html>
